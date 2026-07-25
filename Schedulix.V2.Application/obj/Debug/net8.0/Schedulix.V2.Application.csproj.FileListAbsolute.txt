@@ -1,0 +1,17 @@
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Application\bin\Debug\net8.0\Schedulix.V2.Application.deps.json
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Application\bin\Debug\net8.0\Schedulix.V2.Application.dll
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Application\bin\Debug\net8.0\Schedulix.V2.Application.pdb
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Application\bin\Debug\net8.0\Schedulix.V2.Domain.dll
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Application\bin\Debug\net8.0\Schedulix.V2.Infrastructure.dll
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Application\bin\Debug\net8.0\Schedulix.V2.Domain.pdb
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Application\bin\Debug\net8.0\Schedulix.V2.Infrastructure.pdb
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Application\obj\Debug\net8.0\Schedulix.V2.Application.csproj.AssemblyReference.cache
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Application\obj\Debug\net8.0\Schedulix.V2.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Application\obj\Debug\net8.0\Schedulix.V2.Application.AssemblyInfoInputs.cache
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Application\obj\Debug\net8.0\Schedulix.V2.Application.AssemblyInfo.cs
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Application\obj\Debug\net8.0\Schedulix.V2.Application.csproj.CoreCompileInputs.cache
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Application\obj\Debug\net8.0\Scheduli.20D1AD00.Up2Date
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Application\obj\Debug\net8.0\Schedulix.V2.Application.dll
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Application\obj\Debug\net8.0\refint\Schedulix.V2.Application.dll
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Application\obj\Debug\net8.0\Schedulix.V2.Application.pdb
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Application\obj\Debug\net8.0\ref\Schedulix.V2.Application.dll

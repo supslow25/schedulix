@@ -1,0 +1,11 @@
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Shared\bin\Debug\net8.0\Schedulix.V2.Shared.deps.json
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Shared\bin\Debug\net8.0\Schedulix.V2.Shared.dll
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Shared\bin\Debug\net8.0\Schedulix.V2.Shared.pdb
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Shared\obj\Debug\net8.0\Schedulix.V2.Shared.GeneratedMSBuildEditorConfig.editorconfig
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Shared\obj\Debug\net8.0\Schedulix.V2.Shared.AssemblyInfoInputs.cache
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Shared\obj\Debug\net8.0\Schedulix.V2.Shared.AssemblyInfo.cs
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Shared\obj\Debug\net8.0\Schedulix.V2.Shared.csproj.CoreCompileInputs.cache
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Shared\obj\Debug\net8.0\Schedulix.V2.Shared.dll
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Shared\obj\Debug\net8.0\refint\Schedulix.V2.Shared.dll
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Shared\obj\Debug\net8.0\Schedulix.V2.Shared.pdb
+D:\PRN_Project\Schedulix.V2\Schedulix.V2.Shared\obj\Debug\net8.0\ref\Schedulix.V2.Shared.dll

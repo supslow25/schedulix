@@ -1,0 +1,19 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "Schedulix.V2.WPF\\Schedulix.V2.WPF.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Schedulix.V2.Server\\Schedulix.V2.Server.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Schedulix.V2.Web\\Schedulix.V2.Web.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

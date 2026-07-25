@@ -1,0 +1,139 @@
+﻿@model Schedulix.V2.Shared.DTOs.GetMeetingSlotsResponse
+@{
+    ViewData["Title"] = "Bình chọn lịch họp";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white py-3">
+                    <h3 class="mb-0">@Model.MeetingTitle</h3>
+                </div>
+                <div class="card-body p-4">
+                    <p class="text-muted mb-4">@Model.MeetingDescription</p>
+
+                    <form id="voteForm">
+                        <input type="hidden" id="meetingId" value="@ViewBag.MeetingId" />
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tên của bạn (*):</label>
+                            <input type="text" id="voterName" class="form-control" placeholder="Nhập họ và tên..." required />
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Email (Không bắt buộc):</label>
+                            <input type="email" id="voterEmail" class="form-control" placeholder="example@email.com" />
+                        </div>
+
+                        <h5 class="fw-bold mb-3 border-bottom pb-2">Chọn khung giờ bạn rảnh:</h5>
+
+                        <div class="list-group mb-4">
+                            @if (Model.Slots != null)
+                            {
+                                foreach (var slot in Model.Slots)
+                                {
+                                    <label class="list-group-item d-flex gap-3 bg-light">
+                                        <input class="form-check-input flex-shrink-0 slot-checkbox" type="checkbox" value="@slot.ToString("o")" style="font-size: 1.375em;">
+                                        <span class="pt-1 form-checked-content">
+                                            <strong>@slot.ToString("dd/MM/yyyy")</strong>
+                                            <span class="text-muted d-block">Giờ bắt đầu: @slot.ToString("HH:mm")</span>
+                                        </span>
+                                    </label>
+                                }
+                            }
+                        </div>
+
+                        <div id="voteMessage" class="alert d-none" role="alert"></div>
+
+                        <button id="submitVoteButton" type="button" class="btn btn-success btn-lg w-100 fw-bold" onclick="submitVote()">
+                            GỬI BÌNH CHỌN
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    async function submitVote() {
+
+        const meetingId = parseInt(document.getElementById("meetingId").value);
+        const voterName = document.getElementById("voterName").value.trim();
+        const voterEmail = document.getElementById("voterEmail").value.trim();
+
+        const message = document.getElementById("voteMessage");
+        const submitButton = document.getElementById("submitVoteButton");
+        const showMessage = (text, isError) => {
+            message.textContent = text;
+            message.className = `alert ${isError ? "alert-danger" : "alert-info"}`;
+        };
+
+        if (!voterName) {
+            showMessage("Vui lòng nhập tên của bạn.", true);
+            return;
+        }
+
+        // Lấy các khung giờ đã chọn
+        const selectedSlots = [];
+
+        document.querySelectorAll(".slot-checkbox:checked").forEach(cb => {
+            selectedSlots.push(cb.value);
+        });
+
+        if (selectedSlots.length === 0) {
+            showMessage("Vui lòng chọn ít nhất một khung giờ.", true);
+            return;
+        }
+
+        const requestData = {
+            MeetingId: meetingId,
+            ParticipantName: voterName,
+            ParticipantEmail: voterEmail,
+            SelectedSlots: selectedSlots
+        };
+
+        try {
+            submitButton.disabled = true;
+            submitButton.textContent = "ĐANG GỬI...";
+            showMessage("Đang gửi bình chọn của bạn...", false);
+
+            const response = await fetch("/Home/SubmitVoteApi", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(requestData)
+            });
+
+            if (!response.ok) {
+                throw new Error("Máy chủ không thể xử lý bình chọn.");
+            }
+
+            const result = await response.json();
+
+            if (result.success || result.Success) {
+
+                window.location.href = "/Home/Success?meetingId=@ViewBag.MeetingId";
+
+            } else {
+
+                showMessage(result.message || result.Message || "Không thể gửi bình chọn.", true);
+
+            }
+
+        }
+        catch (error) {
+
+            console.error(error);
+            showMessage(error.message || "Không thể kết nối tới máy chủ.", true);
+        }
+        finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "GỬI BÌNH CHỌN";
+
+        }
+
+    }
+</script>

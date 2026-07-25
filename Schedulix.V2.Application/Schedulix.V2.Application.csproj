@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Schedulix.V2.Domain\Schedulix.V2.Domain.csproj" />
+    <ProjectReference Include="..\Schedulix.V2.Infrastructure\Schedulix.V2.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

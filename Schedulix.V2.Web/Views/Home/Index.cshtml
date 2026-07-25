@@ -1,0 +1,41 @@
+﻿@{
+    ViewData["Title"] = "Trang chủ - Bình chọn cuộc họp";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+
+            <!-- Logo hoặc tiêu đề hệ thống -->
+            <div class="mb-4">
+                <h1 class="display-5 fw-bold text-primary">Schedulix V2</h1>
+                <p class="text-muted">Hệ thống quản lý và bình chọn lịch họp thông minh</p>
+            </div>
+
+            <!-- Form nhập mã cuộc họp -->
+            <div class="card shadow-sm border-0 rounded-4 p-4 p-md-5 bg-white">
+                <h4 class="fw-bold mb-3 text-secondary">Tham gia bình chọn</h4>
+                <p class="text-muted small mb-4">Vui lòng nhập mã số cuộc họp (Meeting ID) do Chủ tọa cung cấp để tiếp tục.</p>
+
+                <form asp-action="SearchMeeting" method="post">
+                    <div class="input-group input-group-lg mb-3 shadow-sm">
+                        <span class="input-group-text bg-light text-primary fw-bold">#</span>
+                        <input type="number" name="meetingId" class="form-control" placeholder="Nhập mã (Ví dụ: 1, 7, 12...)" min="1" required />
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="Reference btn btn-primary btn-lg fw-bold py-3 shadow-sm">
+                            VÀO PHÒNG BÌNH CHỌN ➔
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Gợi ý nhỏ bên dưới -->
+            <div class="mt-4 text-muted small">
+                <span>Bạn là Chủ tọa? Hãy sử dụng ứng dụng WPF Desktop để quản lý cuộc họp.</span>
+            </div>
+
+        </div>
+    </div>
+</div>

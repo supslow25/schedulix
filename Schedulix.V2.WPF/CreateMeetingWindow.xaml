@@ -1,0 +1,100 @@
+﻿<Window x:Class="Schedulix.V2.WPF.CreateMeetingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{Binding WindowTitle}" Height="650" Width="450"
+        WindowStartupLocation="CenterScreen" Background="#F3F4F6"
+        x:Name="CreateWindow">
+
+    <Grid Margin="20">
+        <StackPanel>
+            <TextBlock Text="THÔNG TIN CUỘC HỌP" FontSize="18" FontWeight="Bold" Foreground="#1F2937" Margin="0,0,0,15" HorizontalAlignment="Center"/>
+
+            <TextBlock Text="Tiêu đề cuộc họp (*):" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <TextBox Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}" Height="30" Padding="5" Margin="0,0,0,10"/>
+
+            <TextBlock Text="Mô tả:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" Height="40" TextWrapping="Wrap" Padding="5" Margin="0,0,0,10"/>
+
+            <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Thời lượng (Phút):" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBox Text="{Binding MeetingDuration, UpdateSourceTrigger=PropertyChanged}" Height="30" Padding="5"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Địa điểm / Link:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBox Text="{Binding Location, UpdateSourceTrigger=PropertyChanged}" Height="30" Padding="5"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- CỤM THÊM NHIỀU KHUNG GIỜ -->
+            <TextBlock Text="Các khung giờ biểu quyết (*):" FontWeight="Bold" Foreground="#2563EB" Margin="0,0,0,5"/>
+            <Grid Margin="0,0,0,5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="5"/>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="5"/>
+                    <ColumnDefinition Width="70"/>
+                </Grid.ColumnDefinitions>
+                <DatePicker Grid.Column="0" SelectedDate="{Binding NewSlotDate}" Height="30"/>
+                <TextBox Grid.Column="2" Text="{Binding NewSlotTimeStr, UpdateSourceTrigger=PropertyChanged}" Height="30" Padding="5"/>
+                <Button Grid.Column="4" Content="+ THÊM" Command="{Binding AddSlotCommand}" Background="#10B981" Foreground="White" FontWeight="Bold">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="3"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </Grid>
+
+            <!-- DANH SÁCH ĐÃ THÊM -->
+            <ListBox ItemsSource="{Binding CandidateSlots}" Height="80" Margin="0,0,0,15" Background="White">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Width="380" Margin="0,2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="Ngày " FontWeight="SemiBold"/>
+                                <TextBlock Text="{Binding StringFormat=dd/MM/yyyy}" FontWeight="SemiBold"/>
+                                <TextBlock Text=" - Giờ: " FontWeight="SemiBold"/>
+                                <TextBlock Text="{Binding StringFormat=HH:mm}" FontWeight="SemiBold"/>
+                            </StackPanel>
+                            <Button Grid.Column="1" Content="X" Width="25" Height="25" Background="#EF4444" Foreground="White" 
+                                    Command="{Binding DataContext.RemoveSlotCommand, RelativeSource={RelativeSource AncestorType=Window}}" 
+                                    CommandParameter="{Binding}"/>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <!-- DEADLINE -->
+            <TextBlock Text="Hạn chót bình chọn (Deadline):" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="80"/>
+                </Grid.ColumnDefinitions>
+                <DatePicker Grid.Column="0" SelectedDate="{Binding DeadlineDate}" Height="30"/>
+                <TextBox Grid.Column="2" Text="{Binding DeadlineTimeStr, UpdateSourceTrigger=PropertyChanged}" Height="30" Padding="5"/>
+            </Grid>
+
+            <Button Content="{Binding SaveButtonText}" Command="{Binding SaveMeetingCommand}" CommandParameter="{Binding ElementName=CreateWindow}" 
+                    Height="40" Background="#2563EB" Foreground="White" FontWeight="Bold" Cursor="Hand">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="5"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "ZRq1AWAL54E=",
+  "success": true,
+  "projectFilePath": "D:\\PRN_Project\\Schedulix.V2\\Schedulix.V2.WPF\\Schedulix.V2.WPF.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\PC\\.nuget\\packages\\communitytoolkit.mvvm\\8.4.2\\communitytoolkit.mvvm.8.4.2.nupkg.sha512"
+  ],
+  "logs": []
+}

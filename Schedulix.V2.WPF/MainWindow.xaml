@@ -1,0 +1,34 @@
+﻿<Window x:Class="Schedulix.V2.WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Schedulix - Đăng nhập" Height="350" Width="350"
+        WindowStartupLocation="CenterScreen" Background="#F3F4F6">
+    <Grid>
+        <StackPanel VerticalAlignment="Center">
+            <!-- Tiêu đề -->
+            <TextBlock Text="SCHEDULIX" FontSize="24" FontWeight="Bold" Foreground="#1F2937" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+            <TextBlock Text="Đăng nhập để quản lý lịch họp" FontSize="12" Foreground="#6B7280" HorizontalAlignment="Center" Margin="0,0,0,25"/>
+
+            <!-- Khung nhập tài khoản -->
+            <TextBlock Text="Tên đăng nhập:" FontWeight="SemiBold" Foreground="#374151" Margin="0,0,0,5"/>
+            <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Height="35" Padding="5,0" VerticalContentAlignment="Center" Margin="0,0,0,15"/>
+
+            <!-- Khung nhập mật khẩu -->
+            <TextBlock Text="Mật khẩu:" FontWeight="SemiBold" Foreground="#374151" Margin="0,0,0,5"/>
+            <!-- Đặt tên cho PasswordBox là txtPassword để truyền xuống nút bấm bên dưới -->
+            <PasswordBox x:Name="txtPassword" Height="35" Padding="5,0" VerticalContentAlignment="Center" Margin="0,0,0,25"/>
+
+            <!-- Nút bấm đăng nhập -->
+            <Button Content="ĐĂNG NHẬP" 
+                    Command="{Binding LoginCommand}" 
+                    CommandParameter="{Binding ElementName=txtPassword}" 
+                    Height="40" Background="#2563EB" Foreground="White" FontWeight="Bold" Cursor="Hand">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="5"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>

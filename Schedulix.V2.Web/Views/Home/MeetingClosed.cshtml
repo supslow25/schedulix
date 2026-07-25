@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "Không khả dụng";
+}
+
+<div class="container mt-5 text-center">
+    <div class="card shadow-sm border-0 rounded-4 p-5 mx-auto" style="max-width: 500px;">
+        <div class="text-warning mb-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="currentColor" class="bi bi-exclamation-circle-fill" viewBox="0 0 16 16">
+                <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8 4a.905.905 0 0 0-.9.995l.35 3.507a.552.552 0 0 0 1.1 0l.35-3.507A.905.905 0 0 0 8 4zm.002 6a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" />
+            </svg>
+        </div>
+        <h3 class="fw-bold mb-3">Thông báo</h3>
+        <p class="text-muted fs-5 mb-4">@ViewBag.Message</p>
+        <a href="/" class="btn btn-primary px-4 py-2">Thử mã cuộc họp khác</a>
+    </div>
+</div>

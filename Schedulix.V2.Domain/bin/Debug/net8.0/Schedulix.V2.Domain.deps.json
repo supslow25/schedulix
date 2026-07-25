@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "Schedulix.V2.Domain/1.0.0": {
+        "runtime": {
+          "Schedulix.V2.Domain.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Schedulix.V2.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
