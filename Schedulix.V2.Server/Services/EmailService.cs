@@ -11,11 +11,11 @@ namespace Schedulix.V2.Server.Services
         private const string SmtpHost = "smtp.gmail.com";
         private const int SmtpPort = 587;
 
-        // BẠN CẦN THAY 2 DÒNG NÀY BẰNG GMAIL CỦA BẠN
-        private const string SmtpUser = "lop10a3k44@gmail.com";
+        // Nhap email cua ban
+        private const string SmtpUser = "abcdefg@gmail.com";
 
         // Mật khẩu ứng dụng (App Password) - Không phải mật khẩu đăng nhập Gmail
-        private const string SmtpPass = "xlrpkjwghfyjbyjs";
+        private const string SmtpPass = "aaaaaaaaaaaaaaaa";
 
         public async Task SendEmailAsync(string toEmail, string subject, string body)
         {
